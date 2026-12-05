@@ -121,6 +121,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .meter2 i{display:block;height:100%;background:var(--red)}
 .meter2.ok i{background:var(--ok)}
 .srow .btn{min-height:44px;padding:0 16px}
+.plans3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.plans3 .big{font-size:30px}
+.cols4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
+.track{display:grid}
+.tk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tk i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:600 13px "Instrument Sans",sans-serif;font-style:normal}
+.tk.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.tk.now i{border-color:var(--red);background:var(--red);color:var(--redink)}
+.tk small{display:block;color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--plane);border-radius:10px;padding:12px 14px}
+.tile .big{font-size:34px;display:block}
+.tile small{color:var(--mute);font-size:13px}
+.orow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.orow .acts{display:flex;flex-wrap:wrap;gap:6px}
+.orow .btn{min-height:44px;padding:0 14px}
+.status{font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--plane);white-space:nowrap}
+.status.ok{background:var(--ok);color:#fff}
+.status.w{background:#e8a317;color:#1a1200}
 [hidden]{display:none!important}
 @media(max-width:860px){.hero,.redband .wrap,.detail,.two{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}.f2,.plans{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 6px}nav a.l{font-size:15px}}
@@ -133,31 +152,37 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <a class="l" href="#buy" data-nav="buy">Buy</a>
 <a class="l" href="#inspect" data-nav="inspect">Open inspections</a>
 <a class="l" href="#sell" data-nav="sell">Sell</a>
-<a class="l" href="#saved" data-nav="saved">Saved</a>
+<a class="l" href="#seller" data-nav="seller">My car</a>
+<a class="l" href="#admin" data-nav="admin">Admin</a>
 </div></nav>
 <main id="app"><p class="band">Loading the yard…</p></main>
 <footer class="band"><div class="wrap">
-<span>carsales247 · Adelaide, South Australia</span>
+<span>carsales247 · We sell your car while you get on with life · Adelaide, SA</span>
 <span>Prototype: listings, reports and prices are sample data.</span>
 </div></footer>
 <script>
 {
 const cars=[
-{id:1,y:2019,mk:'Toyota',md:'HiLux SR5 4x4',km:78400,p:46990,b:'ute',c:'#e9e7e2',dealer:1,sub:'Coles Automotive',fuel:'Diesel',tr:'Auto',day:1,pk:'full',of:[44500,45200],bk:9,h:{s:92,dtc:0,bat:12.6,cool:88,trim:'+2%',rdy:'6/6'}},
-{id:2,y:2017,mk:'BMW',md:'330i M Sport',km:62100,p:32500,b:'sedan',c:'#1f3b73',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'Auto',day:0,pk:'full',of:[],bk:0,h:{s:88,dtc:0,bat:12.4,cool:91,trim:'+4%',rdy:'5/6'}},
-{id:3,y:2020,mk:'Mazda',md:'CX-5 Maxx Sport',km:54000,p:31990,b:'suv',c:'#9b1b1f',dealer:0,sub:'Norwood',fuel:'Petrol',tr:'Auto',day:1,pk:'full',of:[29000,30500,31000],bk:12,h:{s:95,dtc:0,bat:12.7,cool:87,trim:'+1%',rdy:'6/6'}},
-{id:4,y:2018,mk:'Volkswagen',md:'Golf GTI',km:71200,p:29900,b:'hatch',c:'#f4f4f2',dealer:0,sub:'Prospect',fuel:'Petrol',tr:'DSG',day:1,pk:'basic',of:[26500],bk:6,h:{s:84,dtc:1,bat:12.3,cool:90,trim:'+6%',rdy:'6/6'}},
-{id:5,y:2021,mk:'Toyota',md:'RAV4 Cruiser Hybrid',km:39800,p:44990,b:'suv',c:'#5d6b60',dealer:1,sub:'Coles Automotive',fuel:'Hybrid',tr:'CVT',day:1,pk:'full',of:[42000,43000,43800,44200],bk:15,h:{s:97,dtc:0,bat:12.8,cool:86,trim:'0%',rdy:'6/6'}},
+{id:1,y:2019,mk:'Toyota',md:'HiLux SR5 4x4',km:78400,p:46990,b:'ute',c:'#e9e7e2',dealer:1,sub:'Coles Automotive',fuel:'Diesel',tr:'Auto',day:1,pk:'premium',of:[44500,45200],bk:9,h:{s:92,dtc:0,bat:12.6,cool:88,trim:'+2%',rdy:'6/6'}},
+{id:2,y:2017,mk:'BMW',md:'330i M Sport',km:62100,p:32500,b:'sedan',c:'#1f3b73',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'Auto',day:0,pk:'premium',of:[],bk:0,h:{s:88,dtc:0,bat:12.4,cool:91,trim:'+4%',rdy:'5/6'}},
+{id:3,y:2020,mk:'Mazda',md:'CX-5 Maxx Sport',km:54000,p:31990,b:'suv',c:'#9b1b1f',dealer:0,sub:'Norwood',fuel:'Petrol',tr:'Auto',day:1,pk:'premium',of:[29000,30500,31000],bk:12,h:{s:95,dtc:0,bat:12.7,cool:87,trim:'+1%',rdy:'6/6'}},
+{id:4,y:2018,mk:'Volkswagen',md:'Golf GTI',km:71200,p:29900,b:'hatch',c:'#f4f4f2',dealer:0,sub:'Prospect',fuel:'Petrol',tr:'DSG',day:1,pk:'show',of:[26500,27800,28400],bk:6,h:{s:84,dtc:1,bat:12.3,cool:90,trim:'+6%',rdy:'6/6'}},
+{id:5,y:2021,mk:'Toyota',md:'RAV4 Cruiser Hybrid',km:39800,p:44990,b:'suv',c:'#5d6b60',dealer:1,sub:'Coles Automotive',fuel:'Hybrid',tr:'CVT',day:1,pk:'premium',of:[42000,43000,43800,44200],bk:15,h:{s:97,dtc:0,bat:12.8,cool:86,trim:'0%',rdy:'6/6'}},
 {id:6,y:2015,mk:'Holden',md:'Commodore SS-V Redline',km:98000,p:36500,b:'sedan',c:'#2a2a2c',dealer:0,sub:'Morphett Vale',fuel:'Petrol',tr:'Manual',day:0,pk:null,of:[],bk:0,h:null},
-{id:7,y:2019,mk:'Ford',md:'Ranger Wildtrak',km:88000,p:43500,b:'ute',c:'#c2561a',dealer:0,sub:'Gawler',fuel:'Diesel',tr:'Auto',day:1,pk:'basic',of:[40000,41500],bk:8,h:{s:86,dtc:0,bat:12.5,cool:89,trim:'+3%',rdy:'6/6'}},
-{id:8,y:2022,mk:'Kia',md:'Cerato GT',km:28000,p:28990,b:'sedan',c:'#b7b9bc',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'DCT',day:0,pk:'full',of:[],bk:0,h:{s:96,dtc:0,bat:12.7,cool:88,trim:'+1%',rdy:'6/6'}},
-{id:9,y:2014,mk:'Porsche',md:'Cayman 981',km:57300,p:69990,b:'coupe',c:'#e8c21a',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'PDK',day:1,pk:'full',of:[64000,66500],bk:11,h:{s:93,dtc:0,bat:12.6,cool:92,trim:'+2%',rdy:'6/6'}},
+{id:7,y:2019,mk:'Ford',md:'Ranger Wildtrak',km:88000,p:43500,b:'ute',c:'#c2561a',dealer:0,sub:'Gawler',fuel:'Diesel',tr:'Auto',day:1,pk:'show',of:[40000,41500],bk:8,h:{s:86,dtc:0,bat:12.5,cool:89,trim:'+3%',rdy:'6/6'}},
+{id:8,y:2022,mk:'Kia',md:'Cerato GT',km:28000,p:28990,b:'sedan',c:'#b7b9bc',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'DCT',day:0,pk:'premium',of:[],bk:0,h:{s:96,dtc:0,bat:12.7,cool:88,trim:'+1%',rdy:'6/6'}},
+{id:9,y:2014,mk:'Porsche',md:'Cayman 981',km:57300,p:69990,b:'coupe',c:'#e8c21a',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'PDK',day:1,pk:'premium',of:[64000,66500],bk:11,h:{s:93,dtc:0,bat:12.6,cool:92,trim:'+2%',rdy:'6/6'}},
 {id:10,y:2012,mk:'Toyota',md:'Corolla Ascent',km:142000,p:11490,b:'hatch',c:'#3d6fb3',dealer:0,sub:'Mawson Lakes',fuel:'Petrol',tr:'Auto',day:0,pk:null,of:[],bk:0,h:null}
 ];
 const closeAt=new Date(2026,11,12,13,0);
 function left(){const ms=closeAt-new Date();if(ms<=0)return'Offers closed';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return(d?d+'d ':'')+h+'h '+m+'m left'}
-const pkgs={basic:{t:'Consignment',fee:690,inc:['Drop off, we show and sell it','No strangers at your house','Sold like a private sale, no warranty']},full:{t:'Full dealership sale',fee:1490,inc:['RAA inspection','PPSR check','Trade-ins taken','Finance available','Extended warranty options']}};
-const badge={basic:'Consignment',full:'Dealer package'};
+const METHOD={1:'campaign',3:'campaign',5:'campaign',9:'campaign'};cars.forEach(x=>x.m=METHOD[x.id]||'treaty');
+const pkgs={advertise:{t:'Advertise',up:149,fee:0,inc:['Appraisal and suggested price','Professional photos','Listed on carsales247 and marketed on Carsales, Facebook and more','You show the car yourself']},
+show:{t:'Show & Sell',up:99,fee:990,inc:['Everything in Advertise','Open inspections at our showroom','We handle enquiries and offers','Every buyer ID-verified']},
+premium:{t:'Premium Sale',up:99,fee:1490,inc:['Everything in Show & Sell','RAA inspection and PPSR check','Finance, trade-ins and warranty options for buyers','We negotiate and manage paperwork and settlement']}};
+const pkPrice=v=>v.fee?`${money(v.up)} now + ${money(v.fee)} when sold`:`${money(v.up)} upfront`;
+const badge={advertise:'Advertise',show:'Show & Sell',premium:'Premium Sale'};
+const methods={treaty:['Private treaty','Asking price. Buyers make offers any time and the seller accepts, counters or declines.'],campaign:['Multiple-offer campaign','Offers close at a set time. Buyers can be invited to improve, then the seller picks the best.'],auction:['Online auction','Verified bidders, a reserve price and a fixed closing time. Coming once the buyer audience is built.']};
 const MIN=3,CAP=12;
 const WK={1:'5:30pm',3:'6:00pm',4:'5:00pm',5:'5:30pm',7:'6:30pm',9:'6:00pm'},SAT={1:'10:00am',3:'10:30am',4:'11:00am',5:'10:00am',7:'11:30am',9:'12:00pm'};
 const tm=t=>{const m=t.match(/(\d+):(\d+)(am|pm)/);return(+m[1]%12+(m[3]=='pm'?12:0))*60+ +m[2]};
@@ -194,7 +219,7 @@ function card(x){return `<div class="card" data-go="car-${x.id}">
 <button class="fav${favs.includes(x.id)?' on':''}" data-fav="${x.id}" aria-label="Save car">${favs.includes(x.id)?'♥':'♡'}</button>
 <div class="cb"><h3>${x.y} ${x.mk} ${x.md}</h3><p class="pr">${money(x.p)}</p>
 <p class="meta">${x.km.toLocaleString('en-AU')} km · ${x.tr} · ${x.fuel} · ${x.sub}</p>
-<p class="tags"><span>${x.dealer?'Dealer':'Private'}</span>${x.pk?`<span>${badge[x.pk]}</span>`:''}${(()=>{const n=x.id?sess(x)[0]:null;return n?`<span class="hot">Inspection ${when(n)} · ${cnt(n)} going</span>`:''})()}${x.h?'<span>Zeroline report</span>':''}</p></div></div>`}
+<p class="tags"><span>${x.dealer?'Dealer':'Private'}</span>${x.pk?`<span>${badge[x.pk]}</span>`:''}${x.pk&&x.m=='campaign'?'<span>Offers close Sat</span>':''}${(()=>{const n=x.id?sess(x)[0]:null;return n?`<span class="hot">Inspection ${when(n)} · ${cnt(n)} going</span>`:''})()}${x.h?'<span>Zeroline report</span>':''}</p></div></div>`}
 const meterRows=()=>days.map(d=>`<div class="day"><div style="flex:1">${d.d}<div class="meter"><i style="width:${Math.round(d.taken/d.bays*100)}%"></i></div></div><span>${d.bays-d.taken} spots left</span></div>`).join('');
 const makes=[...new Set(cars.map(c=>c.mk))].sort();
 const opts=a=>a.map(v=>`<option>${v}</option>`).join('');
@@ -205,15 +230,16 @@ obd:'<svg class="ico" viewBox="0 0 56 56"><circle cx="28" cy="30" r="20" fill="v
 
 const views={
 home(){return `<section class="band"><div class="wrap hero">
-<div><h1>Buy and sell cars in South Australia, without the runaround</h1>
-<p class="sub">Private cars with dealer benefits. Sellers drop off, we show and sell. Buyers get inspected, PPSR-checked cars with finance, trade-ins and warranty options.</p>
+<div><h1>We sell your car while you get on with life</h1>
+<p class="sub">A selling agency for South Australian private sellers. We appraise, photograph and market your car, show it at our West Lakes showroom by appointment, then manage the offers and paperwork. No strangers at your house, no endless calls.</p>
+<p style="margin:-6px 0 18px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#sell">Get a free appraisal</a><a class="btn ghost" href="#buy">Browse cars</a></p>
 <form class="qs" id="qs"><div><label for="qmk">Make</label><select id="qmk"><option value="">Any make</option>${opts(makes)}</select></div>
 <div><label for="qb">Body</label><select id="qb"><option value="">Any body</option>${opts(['sedan','suv','ute','hatch','coupe'])}</select></div>
 <div><label for="qp">Max price</label><select id="qp"><option value="">Any price</option>${opts(['$15,000','$30,000','$45,000','$70,000'])}</select></div>
 <button class="btn full" type="submit">Show ${cars.length} cars</button></form></div>
 <div class="scene">
 <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="var(--red)"/><rect x="0" y="0" width="640" height="260" fill="url(#st)" opacity=".18"/><defs><pattern id="st" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28 L28 0" stroke="#000" stroke-width="6"/></pattern></defs><rect y="260" width="640" height="140" fill="var(--plane)"/><path d="M0 330 H640" stroke="var(--line)" stroke-width="3" stroke-dasharray="40 24"/><g transform="translate(150 150) scale(1.15)">${car('coupe','#e8c21a').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>
-<div class="sign"><span class="big">Show & Sell</span><small>Open inspections daily · offers close Sat 12 Dec, 1pm</small><small class="cd" style="color:var(--ink);font-weight:600"></small></div></div>
+<div class="sign"><span class="big">Show & Sell</span><small>Open inspections daily · next offers close Sat 12 Dec, 1pm</small><small class="cd" style="color:var(--ink);font-weight:600"></small></div></div>
 </div></section>
 <section class="band redband"><div class="wrap"><div><h2>Drop it off clean. Go shopping. We'll sell it.</h2>
 <p>Book a drop-off, leave your car at the undercover showroom and come back later. Buyers book viewings, offers build up until the day closes, and you pay a fee only when it sells.</p>
@@ -221,21 +247,23 @@ home(){return `<section class="band"><div class="wrap hero">
 <div class="days">${meterRows()}</div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Fresh at Coles Automotive</h2><a href="#buy">See all cars</a></div>
 <div class="grid">${cars.filter(c=>c.dealer).slice(0,4).map(card).join('')}</div></div></section>
-<section class="band" style="background:var(--plane)"><div class="wrap"><h2 style="margin-bottom:24px">Selling takes three steps</h2><div class="cols3">
-<div class="step">${ico.list}<h3>Pick a package</h3><p>Consignment, like a private sale without the hassle, or the full dealership package with RAA inspection, PPSR check, finance and warranty options.</p></div>
-<div class="step">${ico.yard}<h3>Drop it off for an hour</h3><p>Book a slot, leave the car clean at the showroom and head off. Photos, Zeroline scan and listing are done while you're out.</p></div>
-<div class="step">${ico.obd}<h3>Offers close, it sells</h3><p>Buyers view by appointment and make offers until the Show & Sell closes. You accept the best one and pay the fee on sale.</p></div></div></div></section>
-<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">Choose how you sell</h2><div class="plans">${Object.entries(pkgs).map(([k,v])=>`<div class="plan"${k=='full'?' style="border-color:var(--red);border-width:2px"':''}><h3>${v.t}</h3><p class="big">${money(v.fee)}<small style="font-size:16px"> when sold</small></p><ul>${v.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><p class="note" style="margin-top:8px">Proposed fees, for discussion. Online-only listing stays free.</p></div></section>
-<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">What's different here</h2><div class="scroll"><table>
-<thead><tr><th></th><th>carsales247</th><th>Typical online marketplace</th></tr></thead><tbody>
-<tr><td>Private listing</td><td class="y">Free at launch</td><td>Paid upfront</td></tr>
-<tr><td>Dealer fees</td><td class="y">Flat monthly, no per-enquiry charge</td><td>Often per lead or per listing</td></tr>
-<tr><td>Seller pays</td><td class="y">A fee only when the car sells</td><td>Upfront, sold or not</td></tr>
-<tr><td>Buying privately</td><td class="y">Inspection, PPSR, finance, trade-in, warranty options</td><td>Usually none of these</td></tr>
-<tr><td>See cars in person</td><td class="y">Undercover showroom, booked viewings</td><td>Arrange each visit yourself</td></tr>
-<tr><td>Mechanical proof</td><td class="y">Zeroline OBD health report</td><td>Seller's word</td></tr>
-<tr><td>Focus</td><td class="y">South Australia</td><td>National</td></tr></tbody></table></div></div></section>`},
-buy(){return `<section class="band"><div class="wrap"><h1 style="margin-bottom:18px">Cars for sale in SA</h1>
+<section class="band" style="background:var(--plane)"><div class="wrap"><h2 style="margin-bottom:24px">How it works</h2><div class="cols4">
+<div class="step">${ico.list}<h3>Register and appraise</h3><p>Enter your rego, kms, service history and the price you'd like. We check ownership and condition and agree a realistic range and reserve with you.</p></div>
+<div class="step">${ico.yard}<h3>Photos and marketing</h3><p>We photograph the car and list it here and across Carsales, Facebook and other channels. Enquiries come to us, not you.</p></div>
+<div class="step">${ico.obd}<h3>Open inspections</h3><p>Drop the car off and go shopping. Registered buyers inspect at set times and test drive under supervision.</p></div>
+<div class="step">${ico.list}<h3>Offers and settlement</h3><p>You see every offer and accept, counter or decline. We handle paperwork, payment, transfer and handover.</p></div></div></div></section>
+<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">Choose your package</h2><div class="plans3">${Object.entries(pkgs).map(([k,v])=>`<div class="plan"${k=='show'?' style="border-color:var(--red);border-width:2px"':''}><h3>${v.t}</h3><p class="big">${v.fee?money(v.fee):money(v.up)}<small style="font-size:15px"> ${v.fee?'when sold':'upfront'}</small></p>${v.fee?`<p class="note">plus ${money(v.up)} appraisal</p>`:''}<ul>${v.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><p class="note" style="margin-top:8px">Proposed fees, for discussion.</p>
+<h2 style="margin:36px 0 18px">Three ways to sell</h2><div class="plans3">${Object.entries(methods).map(([k,[t,d]])=>`<div class="plan"${k=='auction'?' style="opacity:.6"':''}><h3>${t}${k=='auction'?' · soon':''}</h3><p class="note" style="font-size:15px;margin-top:6px">${d}</p></div>`).join('')}</div></div></section>
+<section class="band" style="background:var(--plane)"><div class="wrap"><h2 style="margin-bottom:18px">Private sale vs carsales247</h2><div class="scroll"><table>
+<thead><tr><th></th><th>Selling it yourself</th><th>carsales247</th></tr></thead><tbody>
+<tr><td>Advertising</td><td>You write the ad and pay for it</td><td class="y">We prepare and market it</td></tr>
+<tr><td>Enquiries</td><td>You answer every call</td><td class="y">We manage them</td></tr>
+<tr><td>Inspections</td><td>Strangers at your home</td><td class="y">Booked viewings at our showroom</td></tr>
+<tr><td>Offers</td><td>You negotiate alone</td><td class="y">We manage offers for you</td></tr>
+<tr><td>Buyer checks</td><td>Up to you</td><td class="y">Every buyer ID-verified</td></tr>
+<tr><td>Paperwork</td><td>You sort it out</td><td class="y">We coordinate settlement</td></tr>
+<tr><td>Mechanical proof</td><td>Your word</td><td class="y">Zeroline OBD health report</td></tr></tbody></table></div></div></section>`},
+buy(){return `<section class="band"><div class="wrap"><div class="head"><h1>Cars for sale in SA</h1><a href="#saved">Saved cars</a></div>
 <div class="filters"><div><label for="fq">Search</label><input id="fq" placeholder="e.g. hilux, gti"></div>
 <div><label for="fmk">Make</label><select id="fmk"><option value="">Any</option>${opts(makes)}</select></div>
 <div><label for="fb">Body</label><select id="fb"><option value="">Any</option>${opts(['sedan','suv','ute','hatch','coupe'])}</select></div>
@@ -258,12 +286,12 @@ ${h?`<div class="report"><div class="rh"><div><b>Zeroline health report</b><br><
 <div><small>Odometer check</small><span class="dot"></span><b>Matches ECU</b></div></div></div>`:`<div class="report"><div class="rh"><b>No Zeroline report yet</b></div><div style="padding:14px 16px">The seller can get a scan at drop-off.</div></div>`}</div>
 <div class="panel"><h1 style="font-size:34px">${x.y} ${x.mk} ${x.md}</h1><p class="pr" style="font-size:42px">${money(x.p)}</p>
 <p class="tags"><span>${x.dealer?'Dealer · Coles Automotive':'Private seller · ID verified'}</span>${x.pk?`<span>${pkgs[x.pk].t}</span>`:''}</p>
-${x.pk?`<div class="panel" style="padding:14px;gap:6px"><b>${x.pk=='full'?'Buy with dealer benefits':'Consignment sale'}</b>${(x.pk=='full'?['RAA inspected','PPSR clear','Finance available','Trade-ins welcome','Extended warranty options']:['Shown and handled by the showroom','Sold as a private sale, no warranty','PPSR check available on request']).map(t=>`<span><span class="dot"></span>${t}</span>`).join('')}</div>`:''}
+${x.pk?`<div class="panel" style="padding:14px;gap:6px"><b>${x.pk=='premium'?'Premium Sale: buy with dealer benefits':x.pk=='show'?'Show & Sell: managed by carsales247':'Advertised by carsales247'}</b>${(x.pk=='premium'?['RAA inspected','PPSR clear','Finance available','Trade-ins welcome','Extended warranty options']:x.pk=='show'?['Shown at our showroom by appointment','Enquiries and offers handled by us','Every buyer ID-verified']:['Professional photos and appraisal','Contact the seller to arrange a viewing']).map(t=>`<span><span class="dot"></span>${t}</span>`).join('')}</div>`:''}
 ${sess(x).length?`<div class="panel" style="padding:14px;gap:4px"><h3>Open inspections</h3><p class="note">View it with other buyers at a set time. Each session goes ahead once ${MIN} people book.</p>${sess(x).slice(0,4).map(s=>sessRow(s,false)).join('')}</div>`:''}
-${x.day?`<div class="panel" id="offers" style="padding:14px;border:2px solid var(--red)"><div class="total"><span>Show & Sell offers</span><span class="cd" style="color:var(--red)"></span></div>
+${x.pk?`<div class="panel" id="offers" style="padding:14px;border:2px solid var(--red)"><div class="total"><span>${methods[x.m][0]}</span>${x.m=='campaign'?'<span class="cd" style="color:var(--red)"></span>':`<span>Asking ${money(x.p)}</span>`}</div>
 <div class="specs" style="margin:0"><div><small>Highest offer</small><b id="hi">${x.of.length?money(Math.max(...x.of)):'No offers yet'}</b></div><div><small>Offers</small><b id="nof">${x.of.length}</b></div><div><small>Viewings booked</small><b>${x.bk}</b></div></div>
 <form id="offf" class="f2" style="align-items:end"><div><label for="ofv">Your offer ($)</label><input id="ofv" inputmode="numeric" placeholder="${x.of.length?Math.max(...x.of)+500:Math.round(x.p*.9)}"></div><button class="btn" type="submit">Place offer</button></form>
-<p class="note">Seller accepts the best offer when the day closes at 1pm Sat 12 Dec. Counts are sample data.</p></div>`:''}
+<p class="note">${x.m=='campaign'?'Offers close Sat 12 Dec, 1pm. Buyers may be invited to improve before the seller chooses.':'The seller can accept, counter or decline. You hear back within 24 hours.'} Counts are sample data.</p></div>`:''}
 <button class="fav${favs.includes(x.id)?' on':''}" style="position:static" data-fav="${x.id}" aria-label="Save car">${favs.includes(x.id)?'♥':'♡'}</button>
 <form id="enq" class="panel" style="padding:14px"><h3>Ask the seller</h3>
 <div><label for="en">Name</label><input id="en" required></div><div><label for="ep">Phone</label><input id="ep" type="tel" required></div>
@@ -281,45 +309,64 @@ ${list.length?list.map(s=>sessRow(s,true)).join(''):'<p style="padding:14px 0">N
 <tr><td class="y">Offers close</td><td>Offers stay open until the Show & Sell closes. The seller accepts the best one.</td></tr></tbody></table>
 <p class="cd" style="font-weight:600;color:var(--red)"></p>
 <a class="btn" href="#sell">Selling? Book a drop-off</a><p class="note">Attendee numbers are sample data.</p></div></div></section>`},
-sell(){return `<section class="band"><div class="wrap two"><form id="sf" class="panel"><h1 style="font-size:40px">Sell your car</h1>
-<div class="f2"><div><label for="sr">SA rego</label><input id="sr" placeholder="S123ABC"></div><div><label for="sy">Year</label><input id="sy" inputmode="numeric" value="2018"></div>
+sell(){return `<section class="band"><div class="wrap two"><form id="sf" class="panel"><h1 style="font-size:40px">Get a free appraisal</h1><p class="note" style="font-size:15px">Tell us about your car. We'll check it, agree a price range and reserve with you, then get it selling.</p>
+<h3>Your car</h3><div class="f2"><div><label for="sr">SA rego</label><input id="sr" placeholder="S123ABC"></div><div><label for="sy">Year</label><input id="sy" inputmode="numeric" value="2018"></div>
 <div><label for="smk">Make</label><input id="smk" value="Volkswagen"></div><div><label for="smd">Model</label><input id="smd" value="Golf GTI"></div>
-<div><label for="sk">Odometer (km)</label><input id="sk" inputmode="numeric" value="71200"></div><div><label for="sp">Asking price ($)</label><input id="sp" inputmode="numeric" value="29900"></div></div>
-<div><label for="sph">Photos</label><input id="sph" type="file" accept="image/*" multiple></div>
-<div><label>How do you want to sell?</label>
-<div class="opt"><label class="chk" style="margin:0"><input type="radio" name="pk" value="" data-fee="0"> Online listing only, you handle buyers</label><b>Free</b></div>
-${Object.entries(pkgs).map(([k,v])=>`<div class="opt"><label class="chk" style="margin:0"><input type="radio" name="pk" value="${k}" data-fee="${v.fee}"${k=='full'?' checked':''}> ${v.t}<br><small class="note" style="font-weight:400">${v.inc.join(' · ')}</small></label><b style="white-space:nowrap">${money(v.fee)} on sale</b></div>`).join('')}</div>
+<div><label for="sk">Odometer (km)</label><input id="sk" inputmode="numeric" value="71200"></div><div><label for="sp">Price you'd like ($)</label><input id="sp" inputmode="numeric" value="29900"></div>
+<div><label for="ssh">Service history</label><select id="ssh">${opts(['Full logbook','Partial','None'])}</select></div><div><label for="sco">Condition</label><select id="sco">${opts(['Excellent','Good','Fair','Needs work'])}</select></div></div>
+<div><label for="sph">Photos (optional, we take professional ones)</label><input id="sph" type="file" accept="image/*" multiple></div>
+<h3>Package</h3><div>${Object.entries(pkgs).map(([k,v])=>`<div class="opt"><label class="chk" style="margin:0"><input type="radio" name="pk" value="${k}"${k=='show'?' checked':''}> ${v.t}<br><small class="note" style="font-weight:400">${v.inc.slice(1).join(' · ')}</small></label><b style="white-space:nowrap;text-align:right">${pkPrice(v).replace(' + ','<br>+ ')}</b></div>`).join('')}</div>
+<h3>How to sell</h3><div>${Object.entries(methods).map(([k,[t,d]])=>`<div class="opt"><label class="chk" style="margin:0"><input type="radio" name="sm" value="${k}"${k=='treaty'?' checked':''}${k=='auction'?' disabled':''}> ${t}${k=='auction'?' (coming soon)':''}<br><small class="note" style="font-weight:400">${d}</small></label></div>`).join('')}</div>
 <div id="dropbox" class="f2"><div><label for="dd">Drop-off day</label><select id="dd">${opts(['Mon 7 Dec','Tue 8 Dec','Wed 9 Dec','Thu 10 Dec'])}</select></div><div><label for="dt">Time</label><select id="dt">${opts(['9:00am','10:30am','12:00pm','2:00pm'])}</select></div></div>
-<div class="total"><span>Due today</span><span class="big">$0</span></div>
+<div class="total"><span>Due today</span><span class="big" id="sup">$0</span></div>
 <div class="total"><span>Fee when it sells</span><span class="big" id="stot">$0</span></div>
-<button class="btn" type="submit">Preview my listing</button><p class="note">Proposed fees, for discussion.</p></form>
-<div><h2 style="margin-bottom:12px">Your listing</h2><div id="prev" class="grid" style="grid-template-columns:minmax(0,1fr)"></div>
-<h2 style="margin:32px 0 12px">For dealers</h2><div class="plans">
-<div class="plan"><h3>Yard</h3><p class="big">$149<small style="font-size:16px">/mo</small></p><ul><li>Up to 30 cars</li><li>No per-enquiry fees</li><li>Stock feed import</li></ul></div>
-<div class="plan" style="border-color:var(--red);border-width:2px"><h3>Yard Plus</h3><p class="big">$299<small style="font-size:16px">/mo</small></p><ul><li>Unlimited cars</li><li>Show &amp; Sell stand</li><li>Zeroline reports on all stock</li></ul></div></div>
-<p class="note" style="margin-top:8px">Proposed pricing, for discussion.</p></div></div></section>`},
+<button class="btn" type="submit">Request appraisal</button><div id="sok"></div><p class="note">Proposed fees, for discussion.</p></form>
+<div><h2 style="margin-bottom:12px">Your listing preview</h2><div id="prev" class="grid" style="grid-template-columns:minmax(0,1fr)"></div>
+<h2 style="margin:32px 0 6px">What happens next</h2><div class="track">
+<div class="tk"><i>1</i><div><b>Appraisal within 24 hours</b><small>We check ownership and condition and suggest a price range.</small></div></div>
+<div class="tk"><i>2</i><div><b>Agree your reserve</b><small>The lowest price you'd accept. Never shown to buyers.</small></div></div>
+<div class="tk"><i>3</i><div><b>Drop-off and photos</b><small>About an hour at the showroom. Go shopping while we work.</small></div></div>
+<div class="tk"><i>4</i><div><b>Track it in My car</b><small>Bookings, offers and sale progress, all in one place.</small></div></div></div>
+<p class="note" style="margin-top:14px">Dealers: listing for other dealers comes later, after the private-seller pilot.</p></div></div></section>`},
+seller(){const x=cars.find(c=>c.id==4);const done=['Registered','Appraised','Photos and listing','Marketing live'];
+return `<section class="band"><div class="wrap"><div class="head"><div><h1>My car</h1><p class="meta">${x.y} ${x.mk} ${x.md} · ${badge[x.pk]} · ${methods[x.m][0]}</p></div><a class="btn ghost" href="#car-4">View public listing</a></div>
+<div class="tiles">${[['Listing views',412],['Enquiries',9],['Inspection bookings',sess(x).reduce((a,z)=>a+cnt(z),0)],['Offers',x.of.length],['Highest offer',money(Math.max(...x.of))]].map(([k,v])=>`<div class="tile"><small>${k}</small><span class="big">${v}</span></div>`).join('')}</div>
+<div class="two"><div><h2 style="margin-bottom:6px">Offers</h2>${x.of.map((o,i)=>({o,i})).sort((a,b)=>b.o-a.o).map(({o,i})=>{const st=offState[i];return `<div class="orow"><div><b class="pr" style="font-size:26px">${money(o)}</b><small class="meta" style="display:block">Buyer ${String.fromCharCode(65+i)} · ID verified · ${['inspected Thu','inspected Sat','booked Mon'][i%3]}</small></div>${st?`<span class="status${st[0]=='A'?' ok':st[0]=='C'?' w':''}">${st}</span>`:`<div class="acts"><button class="btn" data-off="${i}" data-act="a">Accept</button><button class="btn ghost" data-off="${i}" data-act="c">Counter</button><button class="btn ghost" data-off="${i}" data-act="d">Decline</button></div>`}</div>`}).join('')}
+<p class="note" style="margin-top:8px">Your reserve is $28,000. Offers below it are flagged to you but never accepted automatically.</p>
+<h2 style="margin:28px 0 6px">Upcoming inspections</h2>${sess(x).slice(0,4).map(z=>sessRow(z,false)).join('')}</div>
+<div class="panel"><h2>Sale progress</h2><div class="track">${['Registered','Appraised','Photos and listing','Marketing live','Open inspections','Offers','Sale and settlement'].map((t,i)=>{const d=done.includes(t),n=t=='Open inspections'||t=='Offers';return `<div class="tk${d?' done':n?' now':''}"><i>${d?'✓':i+1}</i><div><b>${t}</b><small>${['1 Dec · details and rego checked','Range $28,000–$30,500 · reserve $28,000','24 photos · Zeroline scan 84/100','carsales247, Carsales, Facebook Marketplace','Daily sessions running','Reviewing offers','Paperwork, payment and handover'][i]}</small></div></div>`}).join('')}</div>
+<p class="note">Sample seller dashboard. Fee on sale: ${money(pkgs[x.pk].fee)}.</p></div></div></div></section>`},
+admin(){const inP=cars.filter(c=>c.pk),ss=inP.flatMap(sess),low=ss.filter(z=>z.i<3&&cnt(z)<MIN);
+return `<section class="band"><div class="wrap"><h1>Showroom admin</h1><p class="meta">What Mark sees: every car, inspection and offer. Sample data.</p>
+<div class="tiles">${[['Cars in program',inP.length],['Inspections this week',ss.length],['Buyers booked',ss.reduce((a,z)=>a+cnt(z),0)],['Live offers',inP.reduce((a,c)=>a+c.of.length,0)],['Fees if all sell',money(inP.reduce((a,c)=>a+pkgs[c.pk].fee,0))]].map(([k,v])=>`<div class="tile"><small>${k}</small><span class="big">${v}</span></div>`).join('')}</div>
+<h2 style="margin:10px 0 10px">Cars</h2><div class="scroll"><table class="stack"><thead><tr><th>Car</th><th>Package</th><th>Sale method</th><th>Next inspection</th><th>Offers</th><th>Highest</th><th>Fee on sale</th></tr></thead><tbody>
+${inP.map(c=>{const n=sess(c)[0];return `<tr><td><a href="#car-${c.id}"><b>${c.y} ${c.mk} ${c.md}</b></a></td><td>${badge[c.pk]}</td><td>${methods[c.m][0]}</td><td>${n?when(n)+' · '+cnt(n)+' going':'Not scheduled'}</td><td>${c.of.length}</td><td style="white-space:nowrap">${c.of.length?money(Math.max(...c.of)):'–'}</td><td style="white-space:nowrap">${money(pkgs[c.pk].fee)}</td></tr>`}).join('')}</tbody></table></div>
+<div class="two" style="margin-top:28px"><div><h2 style="margin-bottom:6px">Appraisal requests</h2>${appr.map((a,i)=>`<div class="orow"><div><b>${a[0]}</b><small class="meta" style="display:block">${a[1]}</small></div>${a[2]?`<span class="status${a[2]=='Approved'?' ok':''}">${a[2]}</span>`:`<div class="acts"><button class="btn" data-appr="${i}" data-act="Approved">Approve</button><button class="btn ghost" data-appr="${i}" data-act="Declined">Decline</button></div>`}</div>`).join('')}</div>
+<div><h2 style="margin-bottom:6px">Sessions under minimum</h2><p class="note">Fewer than ${MIN} buyers booked. Merge with another car's slot or move to the next day.</p>${low.length?low.map(z=>sessRow(z,true)).join(''):'<p>All sessions in the next 3 days are going ahead.</p>'}</div></div></div></section>`},
 saved(){const s=cars.filter(c=>favs.includes(c.id));return `<section class="band"><div class="wrap"><h1 style="margin-bottom:18px">Saved cars</h1>${s.length?`<div class="grid">${s.map(card).join('')}</div>`:'<p class="sub" style="color:var(--mute)">Tap the heart on any car to keep it here. <a href="#buy">Browse cars</a></p>'}</div></section>`}};
 
 function filt(){const q=$('#fq').value.toLowerCase().trim(),mk=$('#fmk').value,b=$('#fb').value,p=+($('#fp').value.replace(/\D/g,''))||1e9,s=$('#fs').value,d=$('#fd').checked,h=$('#fh').checked,o=$('#fo').value;
 let r=cars.filter(c=>(!q||(c.y+' '+c.mk+' '+c.md+' '+c.sub).toLowerCase().includes(q))&&(!mk||c.mk==mk)&&(!b||c.b==b)&&c.p<=p&&(s===''||c.dealer==+s)&&(!d||c.day)&&(!h||c.h));
 if(o=='pa')r.sort((a,b)=>a.p-b.p);if(o=='pd')r.sort((a,b)=>b.p-a.p);if(o=='k')r.sort((a,b)=>a.km-b.km);
 $('#cnt').textContent=r.length+' car'+(r.length==1?'':'s');$('#res').innerHTML=r.length?r.map(card).join(''):'<p>No cars match. Try fewer filters.</p>'}
-let pending=null;
-function sellUpdate(){const r=document.querySelector('input[name=pk]:checked'),pk=r?r.value:'';$('#stot').textContent=money(+(r?r.dataset.fee:0));$('#dropbox').hidden=!pk;
-const x={id:0,y:+$('#sy').value||2018,mk:$('#smk').value||'Your',md:$('#smd').value||'car',km:+$('#sk').value.replace(/\D/g,'')||0,p:+$('#sp').value.replace(/\D/g,'')||0,b:'hatch',c:'#f4f4f2',dealer:0,sub:'Your suburb',fuel:'Petrol',tr:'Auto',day:!!pk,pk:pk||null,of:[],h:pk?{}:null};
+let pending=null;const offState={};const appr=[['2016 Mazda 3 SP25','Henley Beach · 98,000 km · wants $16,500 · Show & Sell',null],['2019 Hyundai i30 N','Glenelg · 41,000 km · wants $34,000 · Premium Sale',null],['2013 Ford Territory TS','Salisbury · 176,000 km · wants $9,000 · Advertise',null]];
+function sellUpdate(){const r=document.querySelector('input[name=pk]:checked'),pk=r?r.value:'show',v=pkgs[pk],m=(document.querySelector('input[name=sm]:checked')||{}).value||'treaty';$('#sup').textContent=money(v.up);$('#stot').textContent=v.fee?money(v.fee):'$0';$('#dropbox').hidden=pk=='advertise';
+const x={id:0,y:+$('#sy').value||2018,mk:$('#smk').value||'Your',md:$('#smd').value||'car',km:+$('#sk').value.replace(/\D/g,'')||0,p:+$('#sp').value.replace(/\D/g,'')||0,b:'hatch',c:'#f4f4f2',dealer:0,sub:'Your suburb',fuel:'Petrol',tr:'Auto',day:pk!='advertise',pk,m,of:[],h:{}};
 $('#prev').innerHTML=card(x).replace(/<button class="fav[\s\S]*?<\/button>/,'').replace('data-go="car-0"','')}
 let firstSet=false;function render(keep){if(!firstSet){firstSet=true;const f=dayList.findIndex((d,i)=>cars.some(x=>sess(x).some(z=>z.i==i)));selDay=f<0?0:f}const sy=window.scrollY;const h=(location.hash||'#home').slice(1);let v=h,arg=null;if(h.startsWith('car-')){v='car';arg=h.slice(4)}if(!views[v])v='home';
 $('#app').innerHTML=views[v](arg);document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav==v));window.scrollTo(0,keep?sy:0);
 if(v=='buy'){const pre=pending;pending=null;if(pre){$('#fmk').value=pre.mk;$('#fb').value=pre.b;$('#fp').value=pre.p}document.querySelectorAll('.filters input,.filters select').forEach(e=>e.addEventListener('input',filt));filt()}
 if(v=='home')$('#qs').addEventListener('submit',e=>{e.preventDefault();pending={mk:$('#qmk').value,b:$('#qb').value,p:$('#qp').value};location.hash='buy'});
 if(v=='car')$('#enq').addEventListener('submit',e=>{e.preventDefault();e.target.innerHTML='<div class="done"><b>Enquiry ready.</b> In the live site this goes straight to the seller. This prototype does not send it.</div>'});
-if(v=='sell'){document.querySelectorAll('#sf input').forEach(i=>i.addEventListener('input',sellUpdate));$('#sph').addEventListener('change',e=>{e.target.previousElementSibling.textContent='Photos ('+e.target.files.length+' added)'});$('#sf').addEventListener('submit',e=>{e.preventDefault();sellUpdate();$('#prev').scrollIntoView({behavior:'smooth'})});sellUpdate()}
+if(v=='sell'){document.querySelectorAll('#sf input').forEach(i=>i.addEventListener('input',sellUpdate));$('#sph').addEventListener('change',e=>{e.target.previousElementSibling.textContent='Photos ('+e.target.files.length+' added)'});document.querySelectorAll('#sf select').forEach(i=>i.addEventListener('input',sellUpdate));$('#sf').addEventListener('submit',e=>{e.preventDefault();sellUpdate();$('#sok').innerHTML='<div class="done"><b>Appraisal requested.</b> We\u2019ll be in touch within 24 hours. <a href="#seller">See what your dashboard looks like</a>. Prototype only: nothing was sent.</div>'});sellUpdate()}
 if(v=='car'&&$('#offf')){const x=cars.find(c=>c.id==arg);$('#offf').addEventListener('submit',e=>{e.preventDefault();const n=+$('#ofv').value.replace(/\D/g,'');const hi=x.of.length?Math.max(...x.of):0;if(!n||n<=hi){$('#ofv').value='';$('#ofv').placeholder='Beat '+money(hi||1);return}x.of.push(n);$('#hi').textContent=money(n);$('#nof').textContent=x.of.length;$('#ofv').value='';$('#ofv').placeholder=String(n+500);e.target.insertAdjacentHTML('afterend','<div class="done">You’re the highest offer at '+money(n)+'. Prototype only: no offer was sent.</div>')})}
 tick()}
 function tick(){document.querySelectorAll('.cd').forEach(e=>e.textContent=left())}
 setInterval(tick,30000);
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();const id=+f.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];saveFav();f.classList.toggle('on');f.textContent=favs.includes(id)?'♥':'♡';return}
 const bk=e.target.closest('[data-book]');if(bk){e.stopPropagation();const k=bk.dataset.book;mine.has(k)?mine.delete(k):mine.add(k);render(true);return}
+const of=e.target.closest('[data-off]');if(of){const i=+of.dataset.off,act=of.dataset.act,x=cars.find(c=>c.id==4);if(act=='a'){offState[i]='Accepted · settlement started';Object.keys(x.of).forEach(j=>{if(j!=i&&!offState[j])offState[j]='Not chosen'})}else if(act=='c'){offState[i]='Countered at '+money(Math.max(28000,Math.round((x.of[i]+x.p)/2/100)*100))}else offState[i]='Declined';render(true);return}
+const ap=e.target.closest('[data-appr]');if(ap){appr[+ap.dataset.appr][2]=ap.dataset.act;render(true);return}
 const dy=e.target.closest('[data-day]');if(dy){selDay=+dy.dataset.day;render(true);return}
 const g=e.target.closest('[data-go]');if(g&&g.dataset.go)location.hash=g.dataset.go});
 window.addEventListener('hashchange',render);render();
