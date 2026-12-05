@@ -135,15 +135,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <script>
 {
 const cars=[
-{id:1,y:2019,mk:'Toyota',md:'HiLux SR5 4x4',km:78400,p:46990,b:'ute',c:'#e9e7e2',dealer:1,sub:'Opus Automotive',fuel:'Diesel',tr:'Auto',day:1,pk:'full',of:[44500,45200],bk:9,h:{s:92,dtc:0,bat:12.6,cool:88,trim:'+2%',rdy:'6/6'}},
-{id:2,y:2017,mk:'BMW',md:'330i M Sport',km:62100,p:32500,b:'sedan',c:'#1f3b73',dealer:1,sub:'Opus Automotive',fuel:'Petrol',tr:'Auto',day:0,pk:'full',of:[],bk:0,h:{s:88,dtc:0,bat:12.4,cool:91,trim:'+4%',rdy:'5/6'}},
+{id:1,y:2019,mk:'Toyota',md:'HiLux SR5 4x4',km:78400,p:46990,b:'ute',c:'#e9e7e2',dealer:1,sub:'Coles Automotive',fuel:'Diesel',tr:'Auto',day:1,pk:'full',of:[44500,45200],bk:9,h:{s:92,dtc:0,bat:12.6,cool:88,trim:'+2%',rdy:'6/6'}},
+{id:2,y:2017,mk:'BMW',md:'330i M Sport',km:62100,p:32500,b:'sedan',c:'#1f3b73',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'Auto',day:0,pk:'full',of:[],bk:0,h:{s:88,dtc:0,bat:12.4,cool:91,trim:'+4%',rdy:'5/6'}},
 {id:3,y:2020,mk:'Mazda',md:'CX-5 Maxx Sport',km:54000,p:31990,b:'suv',c:'#9b1b1f',dealer:0,sub:'Norwood',fuel:'Petrol',tr:'Auto',day:1,pk:'full',of:[29000,30500,31000],bk:12,h:{s:95,dtc:0,bat:12.7,cool:87,trim:'+1%',rdy:'6/6'}},
 {id:4,y:2018,mk:'Volkswagen',md:'Golf GTI',km:71200,p:29900,b:'hatch',c:'#f4f4f2',dealer:0,sub:'Prospect',fuel:'Petrol',tr:'DSG',day:1,pk:'basic',of:[26500],bk:6,h:{s:84,dtc:1,bat:12.3,cool:90,trim:'+6%',rdy:'6/6'}},
-{id:5,y:2021,mk:'Toyota',md:'RAV4 Cruiser Hybrid',km:39800,p:44990,b:'suv',c:'#5d6b60',dealer:1,sub:'Opus Automotive',fuel:'Hybrid',tr:'CVT',day:1,pk:'full',of:[42000,43000,43800,44200],bk:15,h:{s:97,dtc:0,bat:12.8,cool:86,trim:'0%',rdy:'6/6'}},
+{id:5,y:2021,mk:'Toyota',md:'RAV4 Cruiser Hybrid',km:39800,p:44990,b:'suv',c:'#5d6b60',dealer:1,sub:'Coles Automotive',fuel:'Hybrid',tr:'CVT',day:1,pk:'full',of:[42000,43000,43800,44200],bk:15,h:{s:97,dtc:0,bat:12.8,cool:86,trim:'0%',rdy:'6/6'}},
 {id:6,y:2015,mk:'Holden',md:'Commodore SS-V Redline',km:98000,p:36500,b:'sedan',c:'#2a2a2c',dealer:0,sub:'Morphett Vale',fuel:'Petrol',tr:'Manual',day:0,pk:null,of:[],bk:0,h:null},
 {id:7,y:2019,mk:'Ford',md:'Ranger Wildtrak',km:88000,p:43500,b:'ute',c:'#c2561a',dealer:0,sub:'Gawler',fuel:'Diesel',tr:'Auto',day:1,pk:'basic',of:[40000,41500],bk:8,h:{s:86,dtc:0,bat:12.5,cool:89,trim:'+3%',rdy:'6/6'}},
-{id:8,y:2022,mk:'Kia',md:'Cerato GT',km:28000,p:28990,b:'sedan',c:'#b7b9bc',dealer:1,sub:'Opus Automotive',fuel:'Petrol',tr:'DCT',day:0,pk:'full',of:[],bk:0,h:{s:96,dtc:0,bat:12.7,cool:88,trim:'+1%',rdy:'6/6'}},
-{id:9,y:2014,mk:'Porsche',md:'Cayman 981',km:57300,p:69990,b:'coupe',c:'#e8c21a',dealer:1,sub:'Opus Automotive',fuel:'Petrol',tr:'PDK',day:1,pk:'full',of:[64000,66500],bk:11,h:{s:93,dtc:0,bat:12.6,cool:92,trim:'+2%',rdy:'6/6'}},
+{id:8,y:2022,mk:'Kia',md:'Cerato GT',km:28000,p:28990,b:'sedan',c:'#b7b9bc',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'DCT',day:0,pk:'full',of:[],bk:0,h:{s:96,dtc:0,bat:12.7,cool:88,trim:'+1%',rdy:'6/6'}},
+{id:9,y:2014,mk:'Porsche',md:'Cayman 981',km:57300,p:69990,b:'coupe',c:'#e8c21a',dealer:1,sub:'Coles Automotive',fuel:'Petrol',tr:'PDK',day:1,pk:'full',of:[64000,66500],bk:11,h:{s:93,dtc:0,bat:12.6,cool:92,trim:'+2%',rdy:'6/6'}},
 {id:10,y:2012,mk:'Toyota',md:'Corolla Ascent',km:142000,p:11490,b:'hatch',c:'#3d6fb3',dealer:0,sub:'Mawson Lakes',fuel:'Petrol',tr:'Auto',day:0,pk:null,of:[],bk:0,h:null}
 ];
 const closeAt=new Date(2026,11,12,13,0);
@@ -200,7 +200,7 @@ home(){return `<section class="band"><div class="wrap hero">
 <p>Book a drop-off, leave your car at the undercover showroom and come back later. Buyers book viewings, offers build up until the day closes, and you pay a fee only when it sells.</p>
 <p style="margin-top:18px"><a class="btn" href="#sell">Book a drop-off</a> <a class="btn" href="#inspect" style="background:transparent;color:var(--redink);border:1.5px solid var(--redink)">Book a viewing</a></p></div>
 <div class="days">${meterRows()}</div></div></section>
-<section class="band"><div class="wrap"><div class="head"><h2>Fresh at Opus Automotive</h2><a href="#buy">See all cars</a></div>
+<section class="band"><div class="wrap"><div class="head"><h2>Fresh at Coles Automotive</h2><a href="#buy">See all cars</a></div>
 <div class="grid">${cars.filter(c=>c.dealer).slice(0,4).map(card).join('')}</div></div></section>
 <section class="band" style="background:var(--plane)"><div class="wrap"><h2 style="margin-bottom:24px">Selling takes three steps</h2><div class="cols3">
 <div class="step">${ico.list}<h3>Pick a package</h3><p>Consignment, like a private sale without the hassle, or the full dealership package with RAA inspection, PPSR check, finance and warranty options.</p></div>
@@ -238,7 +238,7 @@ ${h?`<div class="report"><div class="rh"><div><b>Zeroline health report</b><br><
 <div><small>Readiness monitors</small><span class="dot${h.rdy!='6/6'?' w':''}"></span><b>${h.rdy} complete</b></div>
 <div><small>Odometer check</small><span class="dot"></span><b>Matches ECU</b></div></div></div>`:`<div class="report"><div class="rh"><b>No Zeroline report yet</b></div><div style="padding:14px 16px">The seller can get a scan at drop-off.</div></div>`}</div>
 <div class="panel"><h1 style="font-size:34px">${x.y} ${x.mk} ${x.md}</h1><p class="pr" style="font-size:42px">${money(x.p)}</p>
-<p class="tags"><span>${x.dealer?'Dealer · Opus Automotive':'Private seller · ID verified'}</span>${x.pk?`<span>${pkgs[x.pk].t}</span>`:''}</p>
+<p class="tags"><span>${x.dealer?'Dealer · Coles Automotive':'Private seller · ID verified'}</span>${x.pk?`<span>${pkgs[x.pk].t}</span>`:''}</p>
 ${x.pk?`<div class="panel" style="padding:14px;gap:6px"><b>${x.pk=='full'?'Buy with dealer benefits':'Consignment sale'}</b>${(x.pk=='full'?['RAA inspected','PPSR clear','Finance available','Trade-ins welcome','Extended warranty options']:['Shown and handled by the showroom','Sold as a private sale, no warranty','PPSR check available on request']).map(t=>`<span><span class="dot"></span>${t}</span>`).join('')}</div>`:''}
 ${x.day?`<div class="panel" id="offers" style="padding:14px;border:2px solid var(--red)"><div class="total"><span>Show & Sell offers</span><span class="cd" style="color:var(--red)"></span></div>
 <div class="specs" style="margin:0"><div><small>Highest offer</small><b id="hi">${x.of.length?money(Math.max(...x.of)):'No offers yet'}</b></div><div><small>Offers</small><b id="nof">${x.of.length}</b></div><div><small>Viewings booked</small><b>${x.bk}</b></div></div>
