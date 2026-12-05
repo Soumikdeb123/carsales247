@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>carsales247 prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday marketplace, confident and local
-   IDEA a car yard with its gates open: price stickers, bays, inspection-day signage
-   PICTURE a large drawn car on the yard floor against a vermilion wall, inspection-day sign beside it
-   COLOUR white / near-black, vermilion #ff4a1c as the yard's signal colour, concrete grey planes
-   TYPE Sofia Sans Condensed 800 for prices and titles + Instrument Sans for text
-   LAYOUT laptop: title+search left, car scene right; phone: title, scene, search stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141110,#f3efec);--mute:light-dark(#5e5853,#b0a8a2);--line:light-dark(#e3e0dc,#2e2622);--plane:light-dark(#efeeeb,#1d1714);--red:#ff4a1c;--redink:#140a06;--ok:light-dark(#1d7a46,#4cc883)}
+/* VOICE quiet luxury, like a flagship car showroom
+   IDEA a marque's showroom: white walls, one car lit on a deep midnight wall, thin silver rules
+   PICTURE a silver coupe on a midnight-blue showroom wall with a soft floor reflection
+   COLOUR white and Apple-grey planes, graphite ink, midnight blue #0c2340 as the one accent
+   TYPE Inter Tight 600 for titles and prices + Inter for text
+   LAYOUT unchanged: title and search left, showroom scene right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d10);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#272a30);--plane:light-dark(#f5f5f7,#16191e);--red:light-dark(#0c2340,#c9d4e6);--redink:light-dark(#ffffff,#0b1220);--silver:light-dark(#b9bcc2,#5d6470);--ok:light-dark(#2f7d55,#5cc58f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.pr,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pr,.big{font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0}
 h1{font-size:clamp(38px,5vw,56px);text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,38px);text-wrap:balance}
 h3{font-size:21px}
@@ -26,37 +26,37 @@ p{margin:0}
 a{color:inherit}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-.logo{font:800 26px "Sofia Sans Condensed",sans-serif;text-decoration:none;margin-right:auto}
-.logo b{background:var(--red);color:var(--redink);padding:0 6px;margin-left:2px;border-radius:4px}
-nav a.l{text-decoration:none;font-weight:600;padding:8px 2px;border-bottom:2px solid transparent}
+.logo{font:600 26px "Inter Tight","Helvetica Neue",Arial,sans-serif;text-decoration:none;margin-right:auto}
+.logo b{font-weight:500;color:var(--mute);margin-left:1px}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;padding:8px 2px;border-bottom:2px solid transparent}
 nav a.on{border-color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;border:0;background:var(--red);color:var(--redink);font:600 16px "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:980px;letter-spacing:-.01em;border:0;background:var(--red);color:var(--redink);font:600 16px "Inter",-apple-system,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 45%,transparent)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.fav:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select,textarea{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;min-height:46px;padding:8px 12px;width:100%}
+input,select,textarea{font:16px "Inter",-apple-system,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
 .hero p.sub{color:var(--mute);margin:14px 0 22px;max-width:34em}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--plane);padding:14px;border-radius:12px}
 .qs .full{grid-column:1/-1}
-.scene{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--plane)}
+.scene{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--plane)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
-.sign{position:absolute;left:5%;top:7%;background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.sign{position:absolute;left:5%;top:7%;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);padding:12px 16px;border-radius:14px}
 .sign .big{font-size:26px}
 .sign small{display:block;color:var(--mute);font-size:13px}
 .redband{background:var(--red);color:var(--redink)}
 .redband .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 .redband p{margin-top:10px;max-width:38em}
-.redband .btn{background:var(--redink);color:#fff}
+.redband .btn{background:var(--redink);color:var(--red)}
 .days{display:grid;gap:8px}
-.day{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.22);padding:12px 14px;border-radius:8px;font-weight:600}
-.meter{height:8px;background:rgba(0,0,0,.18);border-radius:4px;margin-top:6px;overflow:hidden}
+.day{display:flex;justify-content:space-between;align-items:center;gap:12px;background:color-mix(in srgb,var(--redink) 10%,transparent);padding:12px 14px;border-radius:8px;font-weight:600}
+.meter{height:4px;background:color-mix(in srgb,var(--redink) 20%,transparent);border-radius:2px;margin-top:6px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--redink)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--bg);transition:transform .15s}
+.card{position:relative;border:0;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 0 0 1px var(--line);overflow:hidden;cursor:pointer;background:var(--bg);transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
 .ph{background:var(--plane);aspect-ratio:16/9;display:grid;place-items:center}
 .ph svg{width:92%;height:auto}
@@ -65,7 +65,7 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 .pr{font-size:28px;margin-top:4px;white-space:nowrap}
 .meta{color:var(--mute);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tags span{font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--plane)}
+.tags span{font-size:12px;font-weight:500;padding:2px 8px;border-radius:20px;background:var(--plane)}
 .tags .hot{background:var(--red);color:var(--redink)}
 .fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
 .fav.on{color:var(--red)}
@@ -81,26 +81,26 @@ td.y{font-weight:600}
 .chk{display:flex;align-items:center;gap:8px;min-height:46px;font-weight:600}
 .chk input{width:22px;min-height:22px}
 .detail{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
-.bigph{background:var(--plane);border-radius:14px;aspect-ratio:16/9;display:grid;place-items:center}
+.bigph{background:var(--plane);border-radius:22px;aspect-ratio:16/9;display:grid;place-items:center}
 .bigph svg{width:90%}
 .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
 .specs div{background:var(--bg);padding:10px 12px}
 .specs small{display:block;color:var(--mute);font-size:13px}
 .specs b{white-space:nowrap}
-.panel{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
-.report{margin-top:22px;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
-.report .rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:var(--bg)}
-.score{font:800 44px "Sofia Sans Condensed",sans-serif;line-height:1}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.report{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.report .rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--red);color:var(--redink)}
+.score{font:600 44px "Inter Tight","Helvetica Neue",Arial,sans-serif;line-height:1}
 .ritems{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .ritems div{padding:12px 16px;border-top:1px solid var(--line)}
 .ritems small{display:block;color:var(--mute);font-size:13px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:6px}
 .dot.w{background:#e8a317}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Inter",-apple-system,system-ui,sans-serif;cursor:pointer}
 .chip.on{background:var(--red);border-color:var(--red);color:var(--redink)}
 .note{font-size:13px;color:var(--mute)}
-.done{background:var(--plane);border-left:4px solid var(--red);padding:12px 14px;border-radius:6px}
+.done{background:var(--plane);padding:12px 16px;border-radius:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -108,14 +108,14 @@ td.y{font-weight:600}
 .total{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
 .total .big{font-size:34px}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.plan{border:1px solid var(--line);border-radius:12px;padding:18px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:18px}
 .plan .big{font-size:40px;margin:6px 0}
 .plan ul{margin:10px 0 0;padding-left:18px;color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.st{font:800 24px "Sofia Sans Condensed",sans-serif;white-space:nowrap;min-width:4.4em;line-height:1.1}
-.st small,.sb small{display:block;font:400 13px "Instrument Sans",sans-serif;color:var(--mute)}
+.st{font:600 24px "Inter Tight","Helvetica Neue",Arial,sans-serif;white-space:nowrap;min-width:4.4em;line-height:1.1}
+.st small,.sb small{display:block;font:400 13px "Inter",-apple-system,system-ui,sans-serif;color:var(--mute)}
 .sb a{text-decoration:none}
 .meter2{height:6px;background:var(--plane);border-radius:3px;margin:6px 0 2px;overflow:hidden}
 .meter2 i{display:block;height:100%;background:var(--red)}
@@ -126,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .cols4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
 .track{display:grid}
 .tk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.tk i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:600 13px "Instrument Sans",sans-serif;font-style:normal}
+.tk i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:600 13px "Inter",-apple-system,system-ui,sans-serif;font-style:normal}
 .tk.done i{background:var(--ok);border-color:var(--ok);color:#fff}
 .tk.now i{border-color:var(--red);background:var(--red);color:var(--redink)}
 .tk small{display:block;color:var(--mute);font-size:14px}
@@ -238,7 +238,7 @@ home(){return `<section class="band"><div class="wrap hero">
 <div><label for="qp">Max price</label><select id="qp"><option value="">Any price</option>${opts(['$15,000','$30,000','$45,000','$70,000'])}</select></div>
 <button class="btn full" type="submit">Show ${cars.length} cars</button></form></div>
 <div class="scene">
-<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="640" height="260" fill="var(--red)"/><rect x="0" y="0" width="640" height="260" fill="url(#st)" opacity=".18"/><defs><pattern id="st" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28 L28 0" stroke="#000" stroke-width="6"/></pattern></defs><rect y="260" width="640" height="140" fill="var(--plane)"/><path d="M0 330 H640" stroke="var(--line)" stroke-width="3" stroke-dasharray="40 24"/><g transform="translate(150 150) scale(1.15)">${car('coupe','#e8c21a').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>
+<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a31"/><stop offset="1" stop-color="#16345c"/></linearGradient><radialGradient id="spot" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dbe0"/><stop offset="1" stop-color="#f4f4f6"/></linearGradient></defs><rect width="640" height="270" fill="url(#wall)"/><rect width="640" height="270" fill="url(#spot)"/><rect y="270" width="640" height="130" fill="url(#floor)"/><path d="M0 270 H640" stroke="#fff" stroke-opacity=".6"/><g transform="translate(150 160) scale(1.15)">${car('coupe','#c4c7cc').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>
 <div class="sign"><span class="big">Show & Sell</span><small>Open inspections daily · next offers close Sat 12 Dec, 1pm</small><small class="cd" style="color:var(--ink);font-weight:600"></small></div></div>
 </div></section>
 <section class="band redband"><div class="wrap"><div><h2>Drop it off clean. Go shopping. We'll sell it.</h2>
@@ -252,7 +252,7 @@ home(){return `<section class="band"><div class="wrap hero">
 <div class="step">${ico.yard}<h3>Photos and marketing</h3><p>We photograph the car and list it here and across Carsales, Facebook and other channels. Enquiries come to us, not you.</p></div>
 <div class="step">${ico.obd}<h3>Open inspections</h3><p>Drop the car off and go shopping. Registered buyers inspect at set times and test drive under supervision.</p></div>
 <div class="step">${ico.list}<h3>Offers and settlement</h3><p>You see every offer and accept, counter or decline. We handle paperwork, payment, transfer and handover.</p></div></div></div></section>
-<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">Choose your package</h2><div class="plans3">${Object.entries(pkgs).map(([k,v])=>`<div class="plan"${k=='show'?' style="border-color:var(--red);border-width:2px"':''}><h3>${v.t}</h3><p class="big">${v.fee?money(v.fee):money(v.up)}<small style="font-size:15px"> ${v.fee?'when sold':'upfront'}</small></p>${v.fee?`<p class="note">plus ${money(v.up)} appraisal</p>`:''}<ul>${v.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><p class="note" style="margin-top:8px">Proposed fees, for discussion.</p>
+<section class="band"><div class="wrap"><h2 style="margin-bottom:18px">Choose your package</h2><div class="plans3">${Object.entries(pkgs).map(([k,v])=>`<div class="plan"${k=='show'?' style="border-color:var(--red)"':''}><h3>${v.t}</h3><p class="big">${v.fee?money(v.fee):money(v.up)}<small style="font-size:15px"> ${v.fee?'when sold':'upfront'}</small></p>${v.fee?`<p class="note">plus ${money(v.up)} appraisal</p>`:''}<ul>${v.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div><p class="note" style="margin-top:8px">Proposed fees, for discussion.</p>
 <h2 style="margin:36px 0 18px">Three ways to sell</h2><div class="plans3">${Object.entries(methods).map(([k,[t,d]])=>`<div class="plan"${k=='auction'?' style="opacity:.6"':''}><h3>${t}${k=='auction'?' · soon':''}</h3><p class="note" style="font-size:15px;margin-top:6px">${d}</p></div>`).join('')}</div></div></section>
 <section class="band" style="background:var(--plane)"><div class="wrap"><h2 style="margin-bottom:18px">Private sale vs carsales247</h2><div class="scroll"><table>
 <thead><tr><th></th><th>Selling it yourself</th><th>carsales247</th></tr></thead><tbody>
@@ -288,7 +288,7 @@ ${h?`<div class="report"><div class="rh"><div><b>Zeroline health report</b><br><
 <p class="tags"><span>${x.dealer?'Dealer · Coles Automotive':'Private seller · ID verified'}</span>${x.pk?`<span>${pkgs[x.pk].t}</span>`:''}</p>
 ${x.pk?`<div class="panel" style="padding:14px;gap:6px"><b>${x.pk=='premium'?'Premium Sale: buy with dealer benefits':x.pk=='show'?'Show & Sell: managed by carsales247':'Advertised by carsales247'}</b>${(x.pk=='premium'?['RAA inspected','PPSR clear','Finance available','Trade-ins welcome','Extended warranty options']:x.pk=='show'?['Shown at our showroom by appointment','Enquiries and offers handled by us','Every buyer ID-verified']:['Professional photos and appraisal','Contact the seller to arrange a viewing']).map(t=>`<span><span class="dot"></span>${t}</span>`).join('')}</div>`:''}
 ${sess(x).length?`<div class="panel" style="padding:14px;gap:4px"><h3>Open inspections</h3><p class="note">View it with other buyers at a set time. Each session goes ahead once ${MIN} people book.</p>${sess(x).slice(0,4).map(s=>sessRow(s,false)).join('')}</div>`:''}
-${x.pk?`<div class="panel" id="offers" style="padding:14px;border:2px solid var(--red)"><div class="total"><span>${methods[x.m][0]}</span>${x.m=='campaign'?'<span class="cd" style="color:var(--red)"></span>':`<span>Asking ${money(x.p)}</span>`}</div>
+${x.pk?`<div class="panel" id="offers" style="padding:14px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent)"><div class="total"><span>${methods[x.m][0]}</span>${x.m=='campaign'?'<span class="cd" style="color:var(--red)"></span>':`<span>Asking ${money(x.p)}</span>`}</div>
 <div class="specs" style="margin:0"><div><small>Highest offer</small><b id="hi">${x.of.length?money(Math.max(...x.of)):'No offers yet'}</b></div><div><small>Offers</small><b id="nof">${x.of.length}</b></div><div><small>Viewings booked</small><b>${x.bk}</b></div></div>
 <form id="offf" class="f2" style="align-items:end"><div><label for="ofv">Your offer ($)</label><input id="ofv" inputmode="numeric" placeholder="${x.of.length?Math.max(...x.of)+500:Math.round(x.p*.9)}"></div><button class="btn" type="submit">Place offer</button></form>
 <p class="note">${x.m=='campaign'?'Offers close Sat 12 Dec, 1pm. Buyers may be invited to improve before the seller chooses.':'The seller can accept, counter or decline. You hear back within 24 hours.'} Counts are sample data.</p></div>`:''}
